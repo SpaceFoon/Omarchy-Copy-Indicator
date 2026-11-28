@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.spacefoon.copy-indicator",
+  "name": "Copy Indicator",
+  "version": "0.1.0",
+  "author": "SpaceFoon",
+  "description": "Briefly confirms clipboard updates in the Omarchy bar.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Copy Indicator",
+    "category": "Utilities",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  }
+}
