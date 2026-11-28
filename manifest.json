@@ -4,6 +4,7 @@
   "name": "Copy Indicator",
   "version": "0.1.0",
   "author": "SpaceFoon",
+  "license": "MIT",
   "description": "Briefly confirms clipboard updates in the Omarchy bar.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
