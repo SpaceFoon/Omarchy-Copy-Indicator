@@ -16,6 +16,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(m['entryPoints']['barWidget'], 'BarWidget.qml')
         self.assertIn(f'moduleName: "{m["id"]}"', QML)
         self.assertFalse(m['barWidget']['allowMultiple'])
+        self.assertIn(m['barWidget']['defaultSection'], ['left', 'center', 'right'])
 
     def test_event_markers(self):
         command = json.loads(re.search(r'eventCommand: (".*")', QML).group(1))
