@@ -12,6 +12,6 @@
     "displayName": "Copy Indicator",
     "category": "Utilities",
     "allowMultiple": false,
-    "defaultSection": "centerEnd"
+    "defaultSection": "right"
   }
 }
