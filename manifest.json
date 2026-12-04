@@ -5,7 +5,7 @@
   "version": "0.1.1",
   "author": "SpaceFoon",
   "license": "MIT",
-  "description": "Briefly confirms clipboard updates in the Omarchy bar.",
+  "description": "Shows a green \"✓ Copied!\" label in the Omarchy bar when the clipboard updates.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
