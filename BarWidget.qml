@@ -64,6 +64,7 @@ BarWidget {
         anchors.fill: parent
         bar: root.bar
         text: "✓ Copied!"
+        foreground: "#7fbf7f"
         tooltipText: "Clipboard updated"
     }
 }

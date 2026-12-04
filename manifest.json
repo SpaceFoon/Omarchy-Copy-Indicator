@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.spacefoon.copy-indicator",
   "name": "Copy Indicator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "SpaceFoon",
   "license": "MIT",
   "description": "Briefly confirms clipboard updates in the Omarchy bar.",
