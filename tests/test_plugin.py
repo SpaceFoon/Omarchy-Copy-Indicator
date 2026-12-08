@@ -19,7 +19,7 @@ class PluginTests(unittest.TestCase):
         self.assertIn(m['barWidget']['defaultSection'], ['left', 'center', 'right'])
 
     def test_orientation_layout(self):
-        self.assertIn('text: root.vertical ? "✓✓" : "Copied ✓✓"', QML)
+        self.assertIn('text: root.vertical ? "✔︎✔︎" : "Copied ✔︎✔︎"', QML)
         self.assertIn('horizontalMargin: 3', QML)
         self.assertIn('verticalPadding: 3', QML)
         self.assertNotIn('textRotation:', QML)
