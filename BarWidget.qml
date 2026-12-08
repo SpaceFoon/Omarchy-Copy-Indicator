@@ -64,10 +64,9 @@ BarWidget {
         id: indicator
         anchors.fill: parent
         bar: root.bar
-        text: root.vertical ? "✔︎✔︎" : "Copied ✔︎✔︎"
-        horizontalMargin: 3
-        verticalPadding: 3
+        text: root.vertical ? "✓✓" : "✓ Copied!"
+        verticalPadding: root.vertical ? 3 : 6
         foreground: "#7fbf7f"
-        tooltipText: "Copied"
+        tooltipText: "Clipboard updated"
     }
 }
