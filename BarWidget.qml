@@ -64,10 +64,7 @@ BarWidget {
         id: indicator
         anchors.fill: parent
         bar: root.bar
-        text: "✓ Copied!"
-        // Reserve the full rotated label length along the vertical bar.
-        textRotation: root.vertical ? 90 : 0
-        fixedHeight: root.vertical ? Math.ceil(labelWidth + 2 * scaledHorizontalMargin) : -1
+        text: root.vertical ? "✓✓" : "✓✓ Copied!"
         foreground: "#7fbf7f"
         tooltipText: "Copied!"
     }
