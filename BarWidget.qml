@@ -12,8 +12,9 @@ BarWidget {
     readonly property string eventCommand: "cat >/dev/null || exit 0; case \"${CLIPBOARD_STATE:-data}\" in data|sensitive) printf 'copy\\n';; nil|clear) printf 'empty\\n';; *) printf 'empty\\n';; esac"
 
     visible: flash
-    implicitWidth: flash ? indicator.implicitWidth : 0
-    implicitHeight: indicator.implicitHeight
+    // Collapse along the bar's layout axis when the indicator is hidden.
+    implicitWidth: root.vertical || flash ? indicator.implicitWidth : 0
+    implicitHeight: !root.vertical || flash ? indicator.implicitHeight : 0
 
     function startWatcher() {
         if (watcher.running) return
@@ -63,8 +64,8 @@ BarWidget {
         id: indicator
         anchors.fill: parent
         bar: root.bar
-        text: "✓ Copied!"
+        text: root.vertical ? "✓" : "✓ Copied!"
         foreground: "#7fbf7f"
-        tooltipText: "Clipboard updated"
+        tooltipText: "Copied!"
     }
 }
