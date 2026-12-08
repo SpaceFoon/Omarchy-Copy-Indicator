@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.spacefoon.copy-indicator",
   "name": "Copy Indicator",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "author": "SpaceFoon",
   "license": "MIT",
   "description": "Shows a green copy confirmation in horizontal or vertical Omarchy bars.",
