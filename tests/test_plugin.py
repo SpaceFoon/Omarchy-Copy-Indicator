@@ -18,6 +18,11 @@ class PluginTests(unittest.TestCase):
         self.assertFalse(m['barWidget']['allowMultiple'])
         self.assertIn(m['barWidget']['defaultSection'], ['left', 'center', 'right'])
 
+    def test_orientation_layout(self):
+        self.assertIn('text: root.vertical ? "✓" : "✓ Copied!"', QML)
+        self.assertIn('implicitWidth: root.vertical || flash ? indicator.implicitWidth : 0', QML)
+        self.assertIn('implicitHeight: !root.vertical || flash ? indicator.implicitHeight : 0', QML)
+
     def test_event_markers(self):
         command = json.loads(re.search(r'eventCommand: (".*")', QML).group(1))
         for state, expected in [('data', 'copy'), ('sensitive', 'copy'), ('nil', 'empty'), ('clear', 'empty'), ('unknown', 'empty'), (None, 'copy')]:
