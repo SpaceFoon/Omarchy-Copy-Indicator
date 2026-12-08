@@ -1,6 +1,6 @@
 # Omarchy Copy Indicator
 
-A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `✓ Copied!` on horizontal bars or a centered `✓` on vertical bars when the regular Wayland clipboard updates. It hides after two seconds, and subsequent events restart the timer.
+A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `✓ Copied!` on horizontal bars or the same label rotated 90 degrees on vertical bars when the regular Wayland clipboard updates. It hides after two seconds, and subsequent events restart the timer.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ omarchy-shell shell rescanPlugins
 omarchy plugin enable "$id"
 ```
 
-Run the commands from the project root. To move the widget:
+Run the commands from the project root. After copying updated files into a local installation, restart the shell with `omarchy restart shell` to ensure the running QML instance is replaced. To move the widget:
 
 ```sh
 omarchy bar move io.github.spacefoon.copy-indicator --section right
@@ -42,7 +42,7 @@ To remove: `omarchy plugin remove io.github.spacefoon.copy-indicator`.
 - Clipboard bytes received by `wl-paste` are discarded into `/dev/null`. Only a constant event marker reaches the widget. No history, file storage, network traffic or clipboard modification is implemented.
 - The initial selection notification is ignored so launching the shell does not display a stale confirmation. Empty/clear notifications never flash. If a compositor sends no initial notification, the first actual copy may be ignored.
 - Clipboard managers that re-offer the selection can also trigger the indicator. Primary selection (highlight/middle-click), clipboard changes not published to Wayland, and one-time clipboard sources are not guaranteed. Reading a one-time clipboard source may consume it; this is a limitation of `wl-paste --watch`.
-- The watcher restarts after an unexpected exit, with a five-second retry delay. No separate Quickshell instance or elevated privileges are used. The widget supports both horizontal and vertical bar layouts. Simultaneous display on two monitors has been verified by the maintainer; the vertical layout fix still needs live testing.
+- The watcher restarts after an unexpected exit, with a five-second retry delay. No separate Quickshell instance or elevated privileges are used. The widget reserves enough space for the full rotated label on vertical bars. Simultaneous display on two monitors has been verified by the maintainer; the vertical layout fix still needs live testing.
 
 ## Verify
 
