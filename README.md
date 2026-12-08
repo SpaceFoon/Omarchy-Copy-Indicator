@@ -1,6 +1,6 @@
 # Omarchy Copy Indicator
 
-A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `Copied ✓✓` on horizontal bars or centered `✓✓` on vertical bars when the regular Wayland clipboard updates. It hides after two seconds, and subsequent events restart the timer.
+A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `Copied ✔︎✔︎` on horizontal bars or centered `✔︎✔︎` on vertical bars when the regular Wayland clipboard updates. It hides after two seconds, and subsequent events restart the timer.
 
 ## Requirements
 
