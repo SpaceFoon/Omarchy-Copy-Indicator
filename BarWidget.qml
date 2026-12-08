@@ -64,7 +64,7 @@ BarWidget {
         id: indicator
         anchors.fill: parent
         bar: root.bar
-        text: root.vertical ? "✓✓" : "Copied ✓✓"
+        text: root.vertical ? "✔︎✔︎" : "Copied ✔︎✔︎"
         horizontalMargin: 3
         verticalPadding: 3
         foreground: "#7fbf7f"
