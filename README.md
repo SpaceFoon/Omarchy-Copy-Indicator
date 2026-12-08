@@ -1,6 +1,6 @@
 # Omarchy Copy Indicator
 
-A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `✓ Copied!` when the regular Wayland clipboard updates. It hides after two seconds, and subsequent events restart the timer.
+A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `✓ Copied!` on horizontal bars or a centered `✓` on vertical bars when the regular Wayland clipboard updates. It hides after two seconds, and subsequent events restart the timer.
 
 ## Requirements
 
@@ -42,13 +42,13 @@ To remove: `omarchy plugin remove io.github.spacefoon.copy-indicator`.
 - Clipboard bytes received by `wl-paste` are discarded into `/dev/null`. Only a constant event marker reaches the widget. No history, file storage, network traffic or clipboard modification is implemented.
 - The initial selection notification is ignored so launching the shell does not display a stale confirmation. Empty/clear notifications never flash. If a compositor sends no initial notification, the first actual copy may be ignored.
 - Clipboard managers that re-offer the selection can also trigger the indicator. Primary selection (highlight/middle-click), clipboard changes not published to Wayland, and one-time clipboard sources are not guaranteed. Reading a one-time clipboard source may consume it; this is a limitation of `wl-paste --watch`.
-- The watcher restarts after an unexpected exit, with a five-second retry delay. No separate Quickshell instance or elevated privileges are used. The widget is intended for a horizontal bar; multi-monitor and vertical-bar behavior are not yet tested.
+- The watcher restarts after an unexpected exit, with a five-second retry delay. No separate Quickshell instance or elevated privileges are used. The widget supports both horizontal and vertical bar layouts. Simultaneous display on two monitors has been verified by the maintainer; the vertical layout fix still needs live testing.
 
 ## Verify
 
 Offline checks: `python3 -m unittest discover -s tests -v`.
 
-On Omarchy, validate the manifest and run `qmllint -I "${OMARCHY_PATH:-$HOME/.local/share/omarchy}/shell" BarWidget.qml` with the installed shell imports. After enabling, use `printf 'test' | wl-copy`, then test browser copy, terminal copy, file copy, image copy, `wl-copy --clear`, rapid repeats, and disable/re-enable. The indicator should remain hidden until a clipboard update and disappear two seconds after the last eligible event. Check `qs log` for errors if it does not show up.
+On Omarchy, validate the manifest and run `qmllint -I "${OMARCHY_PATH:-$HOME/.local/share/omarchy}/shell" BarWidget.qml` with the installed shell imports. After enabling, use `printf 'test' | wl-copy`, then test browser copy, terminal copy, file copy, image copy, `wl-copy --clear`, rapid repeats, horizontal and vertical bar positions, and disable/re-enable. The indicator should remain hidden until a clipboard update and disappear two seconds after the last eligible event. Check `qs log` for errors if it does not show up.
 
 The offline checks do not replace a live Wayland/Quickshell test.
 
