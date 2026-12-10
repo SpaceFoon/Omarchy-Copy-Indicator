@@ -1,6 +1,22 @@
 # Omarchy Copy Indicator
 
-A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `✓ Copied!` on horizontal bars or centered `✓✓` on vertical bars when the regular Wayland clipboard updates. It hides after two seconds, and subsequent events restart the timer.
+## Know when your copy worked — without notification popups
+
+Ever hit Ctrl+C twice because you weren't sure it worked? Copy Indicator gives you a quick green confirmation directly in your Omarchy bar, without a floating notification, sound or extra click.
+
+- **Text, screenshots, links and files:** confirms regular Wayland clipboard updates, regardless of the application or shortcut.
+- **Horizontal and vertical bars:** `✓ Copied!` horizontally, `✓✓` vertically.
+- **Out of your way:** disappears after two seconds.
+- **Private:** no clipboard history, stored content or network requests.
+- **Native to Omarchy 4.x:** uses the built-in Quickshell bar, not a separate notification daemon.
+
+## Install
+
+```sh
+omarchy plugin add https://github.com/SpaceFoon/omarchy-copy-indicator.git --enable
+```
+
+Copy something to see the confirmation. Screenshots must be copied to the clipboard.
 
 ## Requirements
 
@@ -8,13 +24,7 @@ A native Omarchy Quattro (4.x) Quickshell bar widget that briefly displays `✓ 
 - `wl-clipboard`, `sh` and `cat` (check with `command -v wl-paste`).
 - Not designed for legacy Waybar installations.
 
-## Install
-
-From a published GitHub repository:
-
-```sh
-omarchy plugin add https://github.com/SpaceFoon/omarchy-copy-indicator.git --enable
-```
+## Local development and management
 
 From a local checkout, without publishing:
 
