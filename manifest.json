@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "io.github.spacefoon.copy-indicator",
   "name": "Copy Indicator",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "author": "SpaceFoon",
   "license": "MIT",
-  "description": "Shows a green copy confirmation in horizontal or vertical Omarchy bars.",
+  "description": "Know your clipboard copy worked: a brief green confirmation in your Omarchy bar, without notification popups. Supports text, screenshots and files.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
